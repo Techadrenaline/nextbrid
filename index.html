@@ -79,32 +79,71 @@
     @media (max-width: 768px) {
       .glass-card { backdrop-filter: blur(8px); }
     }
+    /* Button loading state */
+    .btn-loading {
+      opacity: 0.7;
+      cursor: wait;
+      pointer-events: none;
+    }
+    .btn-loading .btn-text {
+      display: none;
+    }
+    .btn-loading .btn-spinner {
+      display: inline-block !important;
+    }
+    .btn-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .toast-notify {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      background: #1f2937;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1000;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+    .toast-notify.show {
+      transform: translateX(0);
+    }
+    .toast-notify.success { background: #10b981; }
+    .toast-notify.error { background: #ef4444; }
   </style>
 </head>
 <body class="antialiased">
   <div class="floating-whatsapp cursor-pointer">
-  <a href="https://wa.me/254705199146" target="_blank" rel="noopener noreferrer"
-     class="flex items-center justify-center w-full h-full">
-    <i class="fab fa-whatsapp text-white text-3xl"></i>
-  </a>
-</div>
-
-  <!-- <div class="floating-whatsapp" onclick="alert('📱 WhatsApp chat: 0705199146 — demo integration')">
-    <i class="fab fa-whatsapp text-white text-3xl"></i>
-  </div> -->
+    <a href="https://wa.me/254705199146" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full h-full">
+      <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+  </div>
 
   <!-- Navigation -->
   <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4 flex justify-between items-center flex-wrap">
-
       <div class="flex items-center gap-2 text-2xl font-bold tracking-tight">
-  <img src="N_logo.png" 
-       alt="Nextbrid Logo" 
-       class="h-10 w-auto">
-
-  <span class="text-deep-blue">Nextbrid</span>
-  <span class="gradient-text">Solutions</span>
-</div>
+        <img src="N_logo.png"  class="h-10 w-auto">
+        <span class="text-deep-blue">Nextbrid</span>
+        <span class="gradient-text">Solutions</span>
+      </div>
       <nav class="hidden md:flex space-x-8 text-gray-700 font-medium">
         <a href="#home" class="nav-link hover:text-purple-600 transition-smooth">Home</a>
         <a href="#about" class="nav-link hover:text-purple-600 transition-smooth">About Us</a>
@@ -128,7 +167,7 @@
   </header>
 
   <main>
-    <!-- HERO SECTION with sophisticated tech background -->
+    <!-- HERO SECTION -->
     <section id="home" class="relative overflow-hidden pt-20 pb-24 md:pt-32 md:pb-36 px-6">
       <div class="absolute inset-0">
         <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop" alt="Tech Background" class="w-full h-full object-cover scale-105">
@@ -163,51 +202,16 @@
       </div>
     </section>
 
-    <!-- Featured Solutions Preview (4 cards) -->
+    <!-- Featured Solutions -->
     <section class="py-20 px-6 bg-gray-50">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-14"><h2 class="text-3xl md:text-4xl font-bold">Featured Solutions</h2><div class="w-24 h-1 gradient-primary mx-auto mt-3 rounded-full"></div></div>
-        <!-- <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-chalkboard-teacher text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Consultancy</h3><p class="text-gray-500 mt-2">Strategic IT,digital transformation & investments advisory.</p></div>
-          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-mobile-alt text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Mobile Apps/Websites</h3><p class="text-gray-500 mt-2">Native & hybrid apps used by 4M+ people globally.</p></div>
-          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-globe text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Advertisement</h3><p class="text-gray-500 mt-2">Scalable web apps tailored for growth.</p></div>
-          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-plug text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Integrations</h3><p class="text-gray-500 mt-2">Seamless API & system integrations.</p></div>
-        </div> -->
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-  
-  <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100">
-    <i class="fas fa-chalkboard-teacher text-4xl gradient-text mb-4"></i>
-    <h3 class="text-xl font-bold">IT Consultancy</h3>
-    <p class="text-gray-500 mt-2">
-      Expert guidance on digital transformation, IT strategy, and technology investments to help you scale efficiently and stay competitive.
-    </p>
-  </div>
-
-  <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100">
-    <i class="fas fa-mobile-alt text-4xl gradient-text mb-4"></i>
-    <h3 class="text-xl font-bold">Mobile Apps & Websites</h3>
-    <p class="text-gray-500 mt-2">
-      We design and build high-performance native and cross-platform apps, as well as modern, responsive websites used by millions worldwide.
-    </p>
-  </div>
-
-  <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100">
-    <i class="fas fa-bullhorn text-4xl gradient-text mb-4"></i>
-    <h3 class="text-xl font-bold">Digital Marketing</h3>
-    <p class="text-gray-500 mt-2">
-      Data-driven marketing strategies including SEO, social media, and paid advertising to grow your brand and maximize ROI.
-    </p>
-  </div>
-
-  <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100">
-    <i class="fas fa-plug text-4xl gradient-text mb-4"></i>
-    <h3 class="text-xl font-bold">System Integrations</h3>
-    <p class="text-gray-500 mt-2">
-      Seamless integration of APIs, third-party tools, and enterprise systems to automate workflows and improve operational efficiency.
-    </p>
-  </div>
-
-</div>
+          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-chalkboard-teacher text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">IT Consultancy</h3><p class="text-gray-500 mt-2">Expert guidance on digital transformation, IT strategy, and technology investments to help you scale efficiently and stay competitive.</p></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-mobile-alt text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Mobile Apps & Websites</h3><p class="text-gray-500 mt-2">We design and build high-performance native and cross-platform apps, as well as modern, responsive websites used by millions worldwide.</p></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-bullhorn text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">Digital Marketing</h3><p class="text-gray-500 mt-2">Data-driven marketing strategies including SEO, social media, and paid advertising to grow your brand and maximize ROI.</p></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md hover-lift border border-gray-100"><i class="fas fa-plug text-4xl gradient-text mb-4"></i><h3 class="text-xl font-bold">System Integrations</h3><p class="text-gray-500 mt-2">Seamless integration of APIs, third-party tools, and enterprise systems to automate workflows and improve operational efficiency.</p></div>
+        </div>
       </div>
     </section>
 
@@ -215,115 +219,28 @@
     <section id="about" class="py-20 px-6 bg-white scroll-mt-20">
       <div class="max-w-7xl mx-auto">
         <div class="grid lg:grid-cols-2 gap-14 items-center">
-      <div>
-  <span class="text-purple-600 font-semibold tracking-wide uppercase">
-    About Nextbrid
-  </span>
-
-  <h2 class="text-3xl md:text-4xl font-bold mt-2">
-    Engineering Scalable Software for Every Stage of Digital Growth
-  </h2>
-
-  <div class="mt-6 space-y-5 text-gray-600 leading-relaxed">
-
-    <p>
-      <strong>
-        We design and deploy enterprise-grade software systems that power over 900+ organizations globally,
-        spanning education, aerospace, fintech, entertainment, consumer electronics, and advanced digital industries.
-      </strong>
-    </p>
-
-    <p>
-      <strong>
-        Our engineering philosophy is built on scalability, resilience, and performance—ensuring every solution
-        evolves seamlessly with the complexity and growth of your organization.
-      </strong>
-    </p>
-
-    <p>
-      <strong>
-        We specialize in architecting tailored digital ecosystems that align technology with business strategy,
-        enabling organizations to operate smarter, faster, and at global scale.
-      </strong>
-    </p>
-
-    <p>
-      <strong>
-        From early-stage startups to enterprise-level infrastructures, we build adaptive systems designed to
-        continuously optimize operations, user experience, and long-term digital transformation.
-      </strong>
-    </p>
-
-  </div>
-
-  <div class="mt-8 inline-flex items-center gap-2 bg-deep-blue/5 rounded-full px-5 py-2 text-deep-blue font-medium">
-    <i class="fas fa-calendar-alt"></i> Operating since 2018 — engineering innovation at scale
-  </div>
-</div>
+          <div><span class="text-purple-600 font-semibold tracking-wide uppercase">About Nextbrid</span><h2 class="text-3xl md:text-4xl font-bold mt-2">Engineering Scalable Software for Every Stage of Digital Growth</h2><div class="mt-6 space-y-5 text-gray-600 leading-relaxed"><p><strong>We design and deploy enterprise-grade software systems that power over 900+ organizations globally, spanning education, aerospace, fintech, entertainment, consumer electronics, and advanced digital industries.</strong></p><p><strong>Our engineering philosophy is built on scalability, resilience, and performance—ensuring every solution evolves seamlessly with the complexity and growth of your organization.</strong></p><p><strong>We specialize in architecting tailored digital ecosystems that align technology with business strategy, enabling organizations to operate smarter, faster, and at global scale.</strong></p><p><strong>From early-stage startups to enterprise-level infrastructures, we build adaptive systems designed to continuously optimize operations, user experience, and long-term digital transformation.</strong></p></div><div class="mt-8 inline-flex items-center gap-2 bg-deep-blue/5 rounded-full px-5 py-2 text-deep-blue font-medium"><i class="fas fa-calendar-alt"></i> Operating since 2018 — engineering innovation at scale</div></div>
           <div class="rounded-2xl overflow-hidden shadow-xl"><img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800" alt="developers team" class="w-full h-80 object-cover"></div>
         </div>
-      
       </div>
     </section>
 
-    <!-- SOLUTIONS PAGE (6 DETAILED CARDS - FULL CONTENT) -->
+    <!-- SOLUTIONS -->
     <section id="solutions" class="py-20 px-6 bg-gray-50 scroll-mt-20">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-12"><h2 class="text-4xl font-bold">Our Solutions</h2><div class="w-24 h-1 gradient-primary mx-auto mt-3 rounded-full"></div><p class="text-gray-500 mt-4 max-w-2xl mx-auto">Comprehensive enterprise-grade technology services crafted for modern business challenges</p></div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          <!-- 1. Consultancy - expanded -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-chalkboard-user text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">IT Consultancy</h3>
-            <p class="text-gray-600 mb-4">Authoritatively re-engineer enterprise data for cross-unit products. Energistically reintermediate seamless e-markets before granular.</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>✔ Digital Transformation Strategy</li><li>✔ Enterprise Architecture</li><li>✔ Technology Roadmapping</li></ul></div>
-          </div>
-          
-          <!-- 2. Mobile App Development - full text as required -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-mobile-alt text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">Mobile App Development</h3>
-            <p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>✅ React Native, Flutter, Swift, Kotlin</li><li>✅ High-performance UI/UX</li><li>✅ App Store & Play Store Deployment</li></ul></div>
-          </div>
-          
-          <!-- 3. Web Solutions - full text repeated as requested -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-globe text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">Web Solutions</h3>
-            <p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🌐 React, Vue, Angular, Node.js</li><li>🚀 Scalable cloud architecture</li><li>⚡ SEO & Performance optimized</li></ul></div>
-          </div>
-          
-          <!-- 4. Integrations - full text as required -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-link text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">Integrations</h3>
-            <p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🔌 API & Third-party integration</li><li>🔄 ERP, CRM, Payment gateways</li><li>📊 Real-time data sync</li></ul></div>
-          </div>
-          
-          <!-- 5. Loyalty Programs - full text repeated -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-gem text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">Loyalty Programs</h3>
-            <p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🏆 Points & Rewards Engine</li><li>📈 Customer Retention Analytics</li><li>📱 Mobile-first loyalty portals</li></ul></div>
-          </div>
-          
-          <!-- 6. Real Estate IoT - specific description -->
-          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col">
-            <i class="fas fa-microchip text-4xl gradient-text mb-4"></i>
-            <h3 class="text-2xl font-bold mb-2">Real Estate IoT</h3>
-            <p class="text-gray-600 mb-4">Authoritatively re-engineer enterprise data for cross-unit products. Energistically reintermediate seamless e-markets before granular.</p>
-            <div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🏠 Smart building automation</li><li>🔐 IoT security & surveillance</li><li>📡 Remote asset monitoring</li></ul></div>
-          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-chalkboard-user text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">IT Consultancy</h3><p class="text-gray-600 mb-4">Authoritatively re-engineer enterprise data for cross-unit products. Energistically reintermediate seamless e-markets before granular.</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>✔ Digital Transformation Strategy</li><li>✔ Enterprise Architecture</li><li>✔ Technology Roadmapping</li></ul></div></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-mobile-alt text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">Mobile App Development</h3><p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>✅ React Native, Flutter, Swift, Kotlin</li><li>✅ High-performance UI/UX</li><li>✅ App Store & Play Store Deployment</li></ul></div></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-globe text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">Web Solutions</h3><p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🌐 React, Vue, Angular, Node.js</li><li>🚀 Scalable cloud architecture</li><li>⚡ SEO & Performance optimized</li></ul></div></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-link text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">Integrations</h3><p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🔌 API & Third-party integration</li><li>🔄 ERP, CRM, Payment gateways</li><li>📊 Real-time data sync</li></ul></div></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-gem text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">Loyalty Programs</h3><p class="text-gray-600 mb-4">We develop custom native and hybrid mobile apps that are designed to work in a competitive environment. As app developers in Kenya, we have had the privilege of working with many organisations and our solutions have collectively been used by more than 4m people globally!</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🏆 Points & Rewards Engine</li><li>📈 Customer Retention Analytics</li><li>📱 Mobile-first loyalty portals</li></ul></div></div>
+          <div class="bg-white rounded-2xl p-6 shadow-md card-glow hover-lift border border-gray-100 h-full flex flex-col"><i class="fas fa-microchip text-4xl gradient-text mb-4"></i><h3 class="text-2xl font-bold mb-2">Real Estate IoT</h3><p class="text-gray-600 mb-4">Authoritatively re-engineer enterprise data for cross-unit products. Energistically reintermediate seamless e-markets before granular.</p><div class="mt-auto"><ul class="text-gray-600 space-y-2 text-sm"><li>🏠 Smart building automation</li><li>🔐 IoT security & surveillance</li><li>📡 Remote asset monitoring</li></ul></div></div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT US PAGE -->
+    <!-- CONTACT SECTION with FIXED EmailJS Integration -->
     <section id="contact" class="py-20 px-6 bg-white scroll-mt-20">
       <div class="max-w-7xl mx-auto">
         <div class="grid lg:grid-cols-2 gap-12">
@@ -341,29 +258,24 @@
           </div>
           <div class="glass-card p-8 shadow-xl">
             <h3 class="text-2xl font-bold mb-4">Send us a message</h3>
-            <form id="demoForm" action="#" method="post">
-              <div class="mb-4"><input type="text" placeholder="Your Name" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></div>
-              <div class="mb-4"><input type="email" placeholder="Email Address" class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></div>
-              <div class="mb-4"><textarea rows="4" placeholder="Tell us about your project..." class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></textarea></div>
-              <button type="button" onclick="alert('Thank you! We will reach out shortly. (demo)')" class="gradient-primary w-full text-white font-semibold py-3 rounded-xl hover:shadow-lg transition">Submit Inquiry</button>
+            <form id="contactForm" action="#" method="post">
+              <div class="mb-4"><input type="text" id="fullName" name="fullName" placeholder="Your Name" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></div>
+              <div class="mb-4"><input type="email" id="emailAddress" name="emailAddress" placeholder="Email Address" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></div>
+              <div class="mb-4"><input type="text" id="subjectTitle" name="subjectTitle" placeholder="Title / Subject" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></div>
+              <div class="mb-4"><textarea id="messageContent" name="messageContent" rows="4" placeholder="Tell us about your enquiry..." required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-purple-400"></textarea></div>
+              <button type="submit" id="submitBtn" class="gradient-primary w-full text-white font-semibold py-3 rounded-xl hover:shadow-lg transition flex items-center justify-center gap-2">
+                <span class="btn-text">Submit Inquiry</span>
+                <span class="btn-spinner"></span>
+              </button>
             </form>
           </div>
         </div>
-
-        <!-- Meet Our Team again (Contact Us Page re-display) -->
-        <!-- <div class="mt-24 pt-8 border-t border-gray-100">
-          <h3 class="text-3xl font-bold text-center">Meet Our Team</h3>
-          <div class="w-24 h-1 gradient-primary mx-auto mt-3 mb-12 rounded-full"></div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div class="glass-card p-6 text-center hover-lift"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-32 h-32 rounded-full mx-auto object-cover"><h4 class="mt-4 text-xl font-bold">Jane Doe</h4><p class="text-purple-600">CTO / Lead Architect</p><div class="flex justify-center gap-3 mt-3"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i></div></div>
-            <div class="glass-card p-6 text-center hover-lift"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-32 h-32 rounded-full mx-auto object-cover"><h4 class="mt-4 text-xl font-bold">Michael Kimathi</h4><p class="text-purple-600">Head of Engineering</p><div class="flex justify-center gap-3 mt-3"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i></div></div>
-            <div class="glass-card p-6 text-center hover-lift"><img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-32 h-32 rounded-full mx-auto object-cover"><h4 class="mt-4 text-xl font-bold">Alice Wanjiku</h4><p class="text-purple-600">Product Strategy Lead</p><div class="flex justify-center gap-3 mt-3"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i></div></div>
-            <div class="glass-card p-6 text-center hover-lift"><img src="https://randomuser.me/api/portraits/men/75.jpg" class="w-32 h-32 rounded-full mx-auto object-cover"><h4 class="mt-4 text-xl font-bold">Brian Otieno</h4><p class="text-purple-600">Mobile Innovation Dir.</p><div class="flex justify-center gap-3 mt-3"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i></div></div>
-          </div>
-        </div> -->
       </div>
     </section>
   </main>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="toast-notify"><i id="toastIcon" class="fas fa-check-circle"></i> <span id="toastText">Message sent!</span></div>
 
   <!-- Footer -->
   <footer class="bg-deep-blue text-white py-12 px-6">
@@ -376,7 +288,98 @@
     <div class="text-center text-gray-400 text-sm mt-10 pt-6 border-t border-gray-700">© 2025 Nextbrid Solutions. All rights reserved.</div>
   </footer>
 
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  
   <script>
+    (function() {
+      // Initialize EmailJS with your PUBLIC KEY (same as provided)
+      emailjs.init("C7FOzAWQJAsIrGDPC");
+    })();
+
+    // Helper: show toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastMsg');
+      const toastText = document.getElementById('toastText');
+      const toastIcon = document.getElementById('toastIcon');
+      
+      toast.classList.remove('success', 'error');
+      if (type === 'success') {
+        toast.classList.add('success');
+        toastIcon.className = 'fas fa-check-circle';
+      } else {
+        toast.classList.add('error');
+        toastIcon.className = 'fas fa-exclamation-triangle';
+      }
+      toastText.innerText = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4000);
+    }
+
+    // Get form elements
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (form) {
+      form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        // Get form field values
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('emailAddress').value.trim();
+        const subject = document.getElementById('subjectTitle').value.trim();
+        const message = document.getElementById('messageContent').value.trim();
+        
+        // Basic client-side validation
+        if (!name || !email || !subject || !message) {
+          showToast('Please fill in all fields before sending.', 'error');
+          return;
+        }
+        
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          showToast('Please enter a valid email address.', 'error');
+          return;
+        }
+        
+        // Disable button and show loading state
+        submitBtn.disabled = true;
+        submitBtn.classList.add('btn-loading');
+        
+        // Prepare template parameters according to your EmailJS template (template_nndcnwa)
+        // Ensure these parameter names match exactly what you defined in your EmailJS template.
+        const templateParams = {
+          name: name,
+          email: email,
+          subject: subject,
+          message: message
+        };
+        
+        try {
+          // Send email using your Service ID and Template ID
+          // Service ID: service_ah52vq9  | Template ID: template_nndcnwa
+          const response = await emailjs.send('service_ah52vq9', 'template_nndcnwa', templateParams);
+          console.log('EmailJS Success:', response.status, response.text);
+          showToast('✅ Message sent successfully! We will get back to you shortly.', 'success');
+          form.reset(); // Clear form fields
+        } catch (error) {
+          console.error('EmailJS Error:', error);
+          let errorMsg = 'Failed to send message. ';
+          if (error.text) errorMsg += error.text;
+          else if (error.message) errorMsg += error.message;
+          else errorMsg += 'Please check console or verify EmailJS credentials.';
+          showToast(errorMsg, 'error');
+        } finally {
+          // Re-enable button
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('btn-loading');
+        }
+      });
+    }
+
+    // Mobile menu & active nav + smooth scroll
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
     function updateActiveNav() {
@@ -388,7 +391,7 @@
     updateActiveNav();
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNav');
-    mobileBtn.addEventListener('click', () => { mobileNav.classList.toggle('hidden'); });
+    if(mobileBtn) mobileBtn.addEventListener('click', () => { mobileNav.classList.toggle('hidden'); });
     document.querySelectorAll('.nav-link-mobile').forEach(link => { link.addEventListener('click', () => mobileNav.classList.add('hidden')); });
     document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = document.querySelector(this.getAttribute('href')); if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); } }); });
   </script>
